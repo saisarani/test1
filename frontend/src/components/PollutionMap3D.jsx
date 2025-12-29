@@ -134,7 +134,7 @@ export const PollutionMap3D = ({ gridData, pollutant, selectedTime }) => {
         <HeatmapMesh gridData={gridData} pollutant={pollutant} />
         
         {/* Grid helper */}
-        <gridHelper args={[12, 20, '#0AB6FF', '#1a1a2e']} position={[0, 0, 0]} />
+        <GridHelper />
       </Canvas>
       
       {/* Legend */}
