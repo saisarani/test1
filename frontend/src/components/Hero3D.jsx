@@ -7,7 +7,7 @@ import * as THREE from 'three';
 function Stars() {
   const starsRef = useRef();
   
-  const starPositions = useMemo(() => {
+  const geometry = useMemo(() => {
     const positions = new Float32Array(5000 * 3);
     for (let i = 0; i < 5000; i++) {
       const i3 = i * 3;
@@ -19,7 +19,10 @@ function Stars() {
       positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
       positions[i3 + 2] = radius * Math.cos(phi);
     }
-    return positions;
+    
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    return geometry;
   }, []);
   
   useFrame(() => {
@@ -30,14 +33,7 @@ function Stars() {
   
   return (
     <points ref={starsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={starPositions.length / 3}
-          array={starPositions}
-          itemSize={3}
-        />
-      </bufferGeometry>
+      <primitive object={geometry} attach="geometry" />
       <pointsMaterial size={0.5} color="#ffffff" transparent opacity={0.6} />
     </points>
   );
