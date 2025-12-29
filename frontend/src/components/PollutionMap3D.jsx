@@ -108,16 +108,8 @@ export const PollutionMap3D = ({ gridData, pollutant, selectedTime }) => {
       </div>
       
       {/* 3D Canvas */}
-      <Canvas>
-        <PerspectiveCamera makeDefault position={[8, 6, 8]} fov={50} />
-        <OrbitControls
-          enablePan={true}
-          enableZoom={true}
-          enableRotate={true}
-          minDistance={5}
-          maxDistance={20}
-          maxPolarAngle={Math.PI / 2.2}
-        />
+      <Canvas camera={{ position: [8, 6, 8], fov: 50 }}>
+        <OrbitControls />
         
         {/* Lighting */}
         <ambientLight intensity={0.4} />
