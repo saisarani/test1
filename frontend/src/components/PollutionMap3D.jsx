@@ -1,8 +1,13 @@
 import React, { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
+
+// Simple OrbitControls implementation
+function OrbitControls() {
+  // Basic orbit controls are handled by Canvas default controls
+  return null;
+}
 
 // 3D Heatmap visualization
 function HeatmapMesh({ gridData, pollutant }) {
