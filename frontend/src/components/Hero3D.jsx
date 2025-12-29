@@ -3,6 +3,46 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { motion } from 'framer-motion';
 import * as THREE from 'three';
 
+// Stars background
+function Stars() {
+  const starsRef = useRef();
+  
+  const starPositions = useMemo(() => {
+    const positions = new Float32Array(5000 * 3);
+    for (let i = 0; i < 5000; i++) {
+      const i3 = i * 3;
+      const radius = 100;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      
+      positions[i3] = radius * Math.sin(phi) * Math.cos(theta);
+      positions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+      positions[i3 + 2] = radius * Math.cos(phi);
+    }
+    return positions;
+  }, []);
+  
+  useFrame(() => {
+    if (starsRef.current) {
+      starsRef.current.rotation.y += 0.0001;
+    }
+  });
+  
+  return (
+    <points ref={starsRef}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          count={starPositions.length / 3}
+          array={starPositions}
+          itemSize={3}
+        />
+      </bufferGeometry>
+      <pointsMaterial size={0.5} color="#ffffff" transparent opacity={0.6} />
+    </points>
+  );
+}
+
 // Animated 3D Earth with atmosphere
 function Earth3D() {
   const earthRef = useRef();
@@ -21,26 +61,25 @@ function Earth3D() {
   return (
     <group>
       {/* Earth */}
-      <Sphere ref={earthRef} args={[2, 64, 64]} position={[0, 0, 0]}>
-        <MeshDistortMaterial
+      <mesh ref={earthRef} position={[0, 0, 0]}>
+        <sphereGeometry args={[2, 64, 64]} />
+        <meshStandardMaterial
           color="#0AB6FF"
-          attach="material"
-          distort={0.3}
-          speed={2}
           roughness={0.4}
           metalness={0.8}
         />
-      </Sphere>
+      </mesh>
       
       {/* Atmosphere glow */}
-      <Sphere ref={atmosphereRef} args={[2.3, 64, 64]} position={[0, 0, 0]}>
+      <mesh ref={atmosphereRef} position={[0, 0, 0]}>
+        <sphereGeometry args={[2.3, 64, 64]} />
         <meshBasicMaterial
           color="#00E5C8"
           transparent
           opacity={0.15}
           side={THREE.BackSide}
         />
-      </Sphere>
+      </mesh>
       
       {/* Pollution cloud particles */}
       <PollutionClouds />
