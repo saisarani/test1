@@ -71,9 +71,13 @@ function HeatmapMesh({ gridData, pollutant }) {
 
 // City terrain base
 function CityBase() {
+  const geometry = useMemo(() => {
+    return new THREE.PlaneGeometry(12, 12, 32, 32);
+  }, []);
+  
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.1, 0]}>
-      <planeGeometry args={[12, 12, 32, 32]} />
+      <primitive object={geometry} attach="geometry" />
       <meshStandardMaterial
         color="#0a0a0f"
         wireframe
@@ -82,6 +86,15 @@ function CityBase() {
       />
     </mesh>
   );
+}
+
+// Grid helper component
+function GridHelper() {
+  const grid = useMemo(() => {
+    return new THREE.GridHelper(12, 20, new THREE.Color('#0AB6FF'), new THREE.Color('#1a1a2e'));
+  }, []);
+  
+  return <primitive object={grid} position={[0, 0, 0]} />;
 }
 
 // Main 3D Map Component
